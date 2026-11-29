@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\Admin\CareerController;
 use App\Http\Controllers\Api\V1\Admin\CoordinatorCareerAssignmentController;
 use App\Http\Controllers\Api\V1\Admin\CycleController;
 use App\Http\Controllers\Api\V1\Admin\FacultyController;
+use App\Http\Controllers\Api\V1\Admin\MonitoringController;
 use App\Http\Controllers\Api\V1\Admin\UserController;
 use App\Http\Controllers\Api\V1\Auth\AcademicOptionsController;
 use App\Http\Controllers\Api\V1\Auth\CompleteProfileController;
@@ -351,5 +352,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
                 ->middleware('can:deactivate,section')->name('sections.deactivate');
             Route::patch('sections/{section}/activate', [SectionController::class, 'activate'])
                 ->middleware('can:activate,section')->name('sections.activate');
+
+            Route::get('monitoring', [MonitoringController::class, 'index'])->name('monitoring.index');
+            Route::get('monitoring/{monitoringLog}', [MonitoringController::class, 'show'])->name('monitoring.show');
         });
 });

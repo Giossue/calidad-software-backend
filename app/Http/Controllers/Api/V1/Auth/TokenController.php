@@ -6,7 +6,9 @@ use App\Actions\Auth\IssueUserToken;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\V1\Auth\IssueTokenRequest;
 use App\Http\Resources\Api\V1\UserResource;
+use App\Models\MonitoringLog;
 use App\Models\Usuario;
+use App\Support\AuthNetworkContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -21,6 +23,17 @@ class TokenController extends Controller
         $user = Usuario::query()->whereRaw('lower(correo) = lower(?)', [$credentials['email']])->first();
 
         if (! $user || ! $user->estado || ! Hash::check($credentials['password'], $user->password_hash)) {
+            MonitoringLog::create([
+                'type' => 'warning',
+                'action' => 'login_failed',
+                'message' => 'Intento de inicio de sesión fallido',
+                'user_id' => $user?->getKey(),
+                'ip' => $request->ip(),
+                'http_status' => 401,
+                'context' => AuthNetworkContext::build($request, $credentials['email']),
+                'occurred_at' => now(),
+            ]);
+
             throw ValidationException::withMessages([
                 'email' => ['Las credenciales proporcionadas no son correctas.'],
             ]);
@@ -58,7 +71,21 @@ class TokenController extends Controller
 
     public function destroy(Request $request): Response
     {
-        $request->user()->currentAccessToken()->delete();
+        $user = $request->user();
+        $deviceName = $user->currentAccessToken()->name;
+
+        MonitoringLog::create([
+            'type' => 'info',
+            'action' => 'logout',
+            'message' => 'Cierre de sesión',
+            'user_id' => $user->getKey(),
+            'ip' => $request->ip(),
+            'http_status' => 200,
+            'context' => ['device_name' => $deviceName, ...AuthNetworkContext::build($request, $user->correo)],
+            'occurred_at' => now(),
+        ]);
+
+        $user->currentAccessToken()->delete();
 
         return response()->noContent();
     }

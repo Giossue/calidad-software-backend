@@ -7,12 +7,15 @@
 namespace App\Models;
 
 use App\Models\Concerns\StoresUppercase;
+use App\Observers\MonitoringLogObserver;
 use App\Support\Mallas;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[ObservedBy([MonitoringLogObserver::class])]
 class Carrera extends Model
 {
     use StoresUppercase;

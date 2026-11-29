@@ -69,6 +69,22 @@ class AdministrativeCatalogsTest extends TestCase
             $table->boolean('estado')->default(true);
             $table->timestamps();
         });
+
+        // PeriodoAcademico y Modalidad llevan #[ObservedBy(MonitoringLogObserver::class)]:
+        // cada escritura sobre ellos necesita esta tabla, aunque este test no la revise.
+        Schema::create('monitoring_logs', function (Blueprint $table): void {
+            $table->id();
+            $table->string('type', 20)->default('info');
+            $table->string('action', 30);
+            $table->string('message', 255);
+            $table->string('affected_table', 50)->nullable();
+            $table->unsignedBigInteger('affected_record_id')->nullable();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->string('ip', 45)->nullable();
+            $table->unsignedSmallInteger('http_status')->nullable();
+            $table->json('context')->nullable();
+            $table->timestamp('occurred_at')->useCurrent();
+        });
     }
 
     public function test_administrator_can_create_update_and_deactivate_an_academic_period(): void

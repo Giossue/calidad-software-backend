@@ -6,7 +6,9 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -17,6 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonInterface|null $created_at
  * @property CarbonInterface|null $updated_at
  */
+#[ObservedBy([MonitoringLogObserver::class])]
 class Modalidad extends Model
 {
     protected $table = 'modalidad';

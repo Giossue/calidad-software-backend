@@ -6,12 +6,15 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** @property-read Carrera|null $carrera */
+#[ObservedBy([MonitoringLogObserver::class])]
 class Ciclo extends Model
 {
     protected $table = 'ciclo';

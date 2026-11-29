@@ -7,6 +7,7 @@
 namespace App\Models;
 
 use App\Observers\DegreeTopicObservationObserver;
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read TemaTitulacion|null $temaTitulacion
  * @property-read Usuario|null $coordinador
  */
-#[ObservedBy([DegreeTopicObservationObserver::class])]
+#[ObservedBy([DegreeTopicObservationObserver::class, MonitoringLogObserver::class])]
 class ObservacionTitulacion extends Model
 {
     protected $table = 'observacion_titulacion';

@@ -3,11 +3,13 @@
 namespace App\Models;
 
 use App\Models\Concerns\StoresUppercase;
+use App\Observers\MonitoringLogObserver;
 use App\Support\Mallas;
 use Database\Factories\UsuarioFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -41,6 +43,7 @@ use Laravel\Sanctum\HasApiTokens;
  */
 #[Fillable(['cedula', 'nombre', 'correo', 'telefono', 'password_hash', 'estado', 'fk_carrera', 'fk_ciclo', 'email_verified_at', 'must_complete_profile'])]
 #[Hidden(['password_hash', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
+#[ObservedBy([MonitoringLogObserver::class])]
 class Usuario extends Authenticatable implements MustVerifyEmail
 {
     use StoresUppercase;

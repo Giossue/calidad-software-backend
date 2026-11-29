@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Observers\AbsenceNoticeObserver;
+use App\Observers\MonitoringLogObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,7 +18,7 @@ use Illuminate\Support\Carbon;
  * @property string $reason
  * @property-read InscripcionTutoria|null $enrollment
  */
-#[ObservedBy([AbsenceNoticeObserver::class])]
+#[ObservedBy([AbsenceNoticeObserver::class, MonitoringLogObserver::class])]
 class AbsenceNotice extends Model
 {
     protected $fillable = ['enrollment_id', 'date', 'reason'];

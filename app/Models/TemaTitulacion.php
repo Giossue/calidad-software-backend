@@ -8,6 +8,7 @@ namespace App\Models;
 
 use App\Models\Concerns\StoresUppercase;
 use App\Observers\DegreeTopicObserver;
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Collection;
@@ -36,7 +37,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property-read Collection<int, ObservacionTitulacion> $observaciones
  * @property-read FichaSeguimiento|null $fichaSeguimiento
  */
-#[ObservedBy([DegreeTopicObserver::class])]
+#[ObservedBy([DegreeTopicObserver::class, MonitoringLogObserver::class])]
 class TemaTitulacion extends Model
 {
     use StoresUppercase;

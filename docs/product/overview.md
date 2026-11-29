@@ -20,7 +20,7 @@ ScrumBan como historias con criterios de aceptación antes de implementarse.
 | Docente                   | Consultar estudiantes asignados y registrar tutorías, actividades, asistencia y calificaciones cuando corresponda. |
 | Coordinador de titulación | Revisar temas, registrar observaciones, asignar tutor/par, programar horarios y redactar informes.                 |
 | Coordinador de carrera    | Proveer las mallas de su carrera (varias, una vigente) y organizar asignaturas, docentes, ciclos y horarios.        |
-| Administrador             | Gestionar usuarios, roles, períodos académicos y catálogos autorizados.                                            |
+| Administrador             | Gestionar usuarios, roles, períodos académicos, catálogos autorizados y la bitácora de Monitoreo.                  |
 
 Una persona puede tener más de un rol. Los roles no crean cuentas duplicadas.
 
@@ -46,6 +46,9 @@ Una persona puede tener más de un rol. Los roles no crean cuentas duplicadas.
 - Fichas y actividades de seguimiento.
 - Observaciones, horarios e informes de titulación.
 - Consultas y reportes necesarios para los actores del diagrama de contexto.
+- Bitácora de Monitoreo de escrituras sobre los modelos de negocio y de
+  eventos de autenticación, solo para el administrador (ver
+  `docs/product/features/monitoring/specification.md`).
 
 ## Consistencia de los datos
 

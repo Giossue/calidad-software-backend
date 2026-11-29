@@ -7,9 +7,12 @@
 namespace App\Models;
 
 use App\Models\Concerns\StoresUppercase;
+use App\Observers\MonitoringLogObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[ObservedBy([MonitoringLogObserver::class])]
 class Facultad extends Model
 {
     use StoresUppercase;

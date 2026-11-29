@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
 use App\Support\TopicFiles;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
@@ -21,6 +23,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
+#[ObservedBy([MonitoringLogObserver::class])]
 class TopicFile extends Model
 {
     protected $fillable = ['topic_id', 'uploaded_by', 'original_name', 'path', 'mime_type', 'size'];

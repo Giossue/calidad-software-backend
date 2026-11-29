@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Observers\DegreeEnrollmentObserver;
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
@@ -19,7 +20,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read PeriodoAcademico|null $periodo
  * @property-read Carrera|null $carrera
  */
-#[ObservedBy([DegreeEnrollmentObserver::class])]
+#[ObservedBy([DegreeEnrollmentObserver::class, MonitoringLogObserver::class])]
 class MatriculaTitulacion extends Model
 {
     protected $table = 'matricula_titulacion';

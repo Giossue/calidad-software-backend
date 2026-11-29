@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use App\Models\Concerns\StoresUppercase;
+use App\Observers\MonitoringLogObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,6 +23,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
  * @property bool $is_current
  * @property-read Carrera|null $career
  */
+#[ObservedBy([MonitoringLogObserver::class])]
 class Malla extends Model
 {
     use StoresUppercase;

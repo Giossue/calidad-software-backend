@@ -6,9 +6,12 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[ObservedBy([MonitoringLogObserver::class])]
 class Observacion extends Model
 {
     protected $table = 'observacion';

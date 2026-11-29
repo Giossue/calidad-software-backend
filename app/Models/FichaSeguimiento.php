@@ -6,7 +6,9 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -18,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read Collection<int, ActividadAvance> $actividades
  * @property-read Collection<int, InformeTitulacion> $informes
  */
+#[ObservedBy([MonitoringLogObserver::class])]
 class FichaSeguimiento extends Model
 {
     protected $table = 'ficha_seguimiento';

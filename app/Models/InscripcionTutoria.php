@@ -6,6 +6,7 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
 use App\Observers\TutoringEnrollmentObserver;
 use App\Support\EnrollmentNumber;
 use App\Support\StudentCycle;
@@ -25,7 +26,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  * @property int $numero_matricula Matrícula del estudiante en la asignatura: 1, 2 o 3.
  * @property-read AsignaturaTutoria|null $asignaturaTutoria
  */
-#[ObservedBy([TutoringEnrollmentObserver::class])]
+#[ObservedBy([TutoringEnrollmentObserver::class, MonitoringLogObserver::class])]
 class InscripcionTutoria extends Model
 {
     protected $table = 'inscripcion_tutoria';

@@ -6,10 +6,13 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** @property string|null $room */
+#[ObservedBy([MonitoringLogObserver::class])]
 class Horario extends Model
 {
     protected $table = 'horario';

@@ -7,6 +7,7 @@
 namespace App\Models;
 
 use App\Observers\DegreeActivityObserver;
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
@@ -17,7 +18,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read FichaSeguimiento|null $ficha
  * @property-read Usuario|null $docente
  */
-#[ObservedBy([DegreeActivityObserver::class])]
+#[ObservedBy([DegreeActivityObserver::class, MonitoringLogObserver::class])]
 class ActividadAvance extends Model
 {
     protected $table = 'actividad_avance';

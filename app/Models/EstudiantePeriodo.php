@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -19,6 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property-read PeriodoAcademico|null $periodo
  * @property-read Ciclo|null $ciclo
  */
+#[ObservedBy([MonitoringLogObserver::class])]
 class EstudiantePeriodo extends Model
 {
     protected $table = 'estudiante_periodo';

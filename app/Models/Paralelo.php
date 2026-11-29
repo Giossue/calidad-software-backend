@@ -6,10 +6,13 @@
 
 namespace App\Models;
 
+use App\Observers\MonitoringLogObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[ObservedBy([MonitoringLogObserver::class])]
 class Paralelo extends Model
 {
     protected $table = 'paralelo';

@@ -10,6 +10,7 @@ use App\Actions\Teacher\DiagnosticEvaluationReport;
 use App\Actions\Teacher\DiagnosticGradesReport;
 use App\Actions\Teacher\FinalPaoReport;
 use App\Actions\Teacher\TutoringFollowUpReport;
+use App\Observers\MonitoringLogObserver;
 use App\Observers\TutoringReportObserver;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
@@ -23,7 +24,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property CarbonInterface $fecha_generacion
  * @property array<string, mixed>|null $summary
  */
-#[ObservedBy([TutoringReportObserver::class])]
+#[ObservedBy([TutoringReportObserver::class, MonitoringLogObserver::class])]
 class Reporte extends Model
 {
     protected $table = 'reporte';
