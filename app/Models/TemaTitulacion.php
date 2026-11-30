@@ -47,6 +47,7 @@ class TemaTitulacion extends Model
 
     public const REVIEW_RELATIONS = [
         'estudiante.paralelos',
+        'estudiante.carrera.facultad',
         'periodo',
         'coordinadorRevisor',
         'activeAssignments.docente',

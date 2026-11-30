@@ -153,6 +153,26 @@ class SessionReportAndDegreeTest extends TeacherTestCase
             ->assertUnprocessable()->assertJsonValidationErrors(['date' => 'Registra el horario']);
     }
 
+    public function test_degree_topic_detail_includes_the_student_career_and_faculty_for_the_advisory_record(): void
+    {
+        $student = $this->enrollment()->estudiante;
+        $student->update(['fk_carrera' => $this->career->getKey()]);
+        $topic = TemaTitulacion::query()->create([
+            'fk_id_usuario' => $student->getKey(), 'fk_periodo' => $this->period->getKey(),
+            'titulo' => 'Registro de asesoramiento', 'descripcion' => '', 'estado' => 'aprobado', 'fecha_propuesta' => today(),
+        ]);
+        AsignacionDocente::query()->create([
+            'fk_tema_tit' => $topic->getKey(), 'fk_id_usuario' => $this->teacher->getKey(), 'rol' => 'tutor', 'fecha_asignacion' => today(), 'estado' => true,
+        ]);
+        $career = $this->career->refresh();
+
+        // El Registro de Asesoramiento (Anexo 4.i) lleva en el encabezado la carrera y la facultad del estudiante.
+        $this->getJson('/api/v1/teacher/degree-tracking/'.$topic->getKey())
+            ->assertOk()
+            ->assertJsonPath('data.student.career', $career->nombre)
+            ->assertJsonPath('data.student.faculty', $career->facultad->nombre);
+    }
+
     public function test_teacher_can_track_assigned_degree_topics_and_manage_activities(): void
     {
         $student = $this->enrollment()->estudiante;
