@@ -40,6 +40,27 @@ La falta de período o de propuestas se presenta como un estado vacío. Si solo
 hay un docente disponible, la aprobación necesita que administración registre
 otro docente para que tutor y par puedan ser distintos.
 
+## Informes: Registro de Asesoramiento (Anexo 4.i)
+
+El informe de titulación sigue el formato institucional **Anexo 4.i, Registro de
+Asesoramiento del Trabajo de Integración Curricular**. No se emite a mano: se
+llena solo con las actividades de la ficha de seguimiento.
+
+- Hay un registro por docente del equipo: el director (tutor) y cada par
+  académico. Cada uno lista las actividades que ese docente registró, en orden
+  de fecha: FECHA (registro), Tema Tratado (descripción) y Firma Estudiante
+  (en blanco, para firmar en papel). Se completan las ocho filas del formato.
+- El encabezado lleva la carrera y la facultad del estudiante, que el detalle
+  del tema expone en `student.career` y `student.faculty`.
+- Lo ven el coordinador de titulación (menú **Informes**) y el equipo docente
+  del tema (pestaña **Informes** de su seguimiento); ambos lo imprimen o lo
+  guardan en PDF desde el navegador.
+- Las actividades que registra la coordinación no pertenecen a ningún docente,
+  así que no aparecen en los registros.
+
+La ruta `POST /coordination/degree-topics/{topic}/reports` y el listado
+`/coordination/degree-reports` se conservan, pero la interfaz ya no los usa.
+
 ## Contratos
 
 Todas las rutas usan `/api/v1` y Resources con `data`. Los catálogos y las

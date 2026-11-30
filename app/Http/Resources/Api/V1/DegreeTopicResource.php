@@ -30,6 +30,9 @@ class DegreeTopicResource extends JsonResource
                 'name' => $student->nombre,
                 'email' => $student->correo,
                 'phone' => $student->telefono,
+                // Encabezado del Registro de Asesoramiento (Anexo 4.i): carrera y facultad del estudiante.
+                'career' => $student->relationLoaded('carrera') ? $student->carrera?->nombre : null,
+                'faculty' => $student->relationLoaded('carrera') ? $student->carrera?->facultad?->nombre : null,
             ] : null,
             'section' => $section ? [
                 'id' => $section->getKey(),
